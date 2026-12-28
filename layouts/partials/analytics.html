@@ -17,7 +17,7 @@
 </div>
 <script>
 (function(){
-  var GA_ID = {{ . | jsonify }};
+  var GA_ID = {{ . | jsonify | safeJS }};
   var PROD  = {{ if hugo.IsProduction }}true{{ else }}false{{ end }};
   var KEY   = "cookie-consent";
   var banner = document.getElementById("cookie-banner");
